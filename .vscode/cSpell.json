@@ -9,10 +9,12 @@
         "jaxxstorm",
         "nearbyint",
         "osxkeychain",
+        "screenrc",
         "talismanrc",
         "thoughtworks",
         "tostring",
-        "venv"
+        "venv",
+        "volterra"
     ],
     "ignorePaths": [
         ".devcontainer/devcontainer.json",
