@@ -29,7 +29,7 @@ fileignoreconfig:
 - filename: .config/direnv/direnv.toml
   checksum: 97703016f68c0d67388e66e79bef05b2d895ead87206716c05eaf258a70f19be
 - filename: uv.lock
-  checksum: cd032b1a839f09e08e6f17ffce0fc00ad1cb3afc1c2fdb5d5ffdc4e80bde53fb
+  checksum: b2e804d0cae47993a58e6f0c98addc26f6651bd7b79216a82f552e190edaef25
 - filename: .devcontainer/devcontainer-lock.json
   checksum: e718bc055f422b360b17b610dccef153cfc92b83a28a1b650640676d82c13cd3
 - filename: .jq/agy/status_line.jq
