@@ -104,3 +104,6 @@ bin/vesctl
 !.gemini/antigravity-cli
 !.gemini/antigravity-cli/settings.json
 !.agents
+
+# Ignore CA bundle
+.devcontainer/*pem

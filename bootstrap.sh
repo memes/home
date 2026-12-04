@@ -21,27 +21,19 @@ info()
 
 info "Copying/updating files in ${TARGET_DIR}"
 rsync -avh \
-        --exclude ".devcontainer" \
-        --exclude ".git" \
-        --exclude ".github" \
-        --exclude ".DS_Store" \
-        --exclude ".venv" \
-        --exclude ".vscode" \
-        --exclude "bootstrap.sh" \
-        --exclude "CODEOWNERS" \
-        --exclude "LICENSE" \
-        --exclude "README.md" \
-        --exclude "cloudshell.md" \
-        --exclude ".gitignore" \
-        --exclude ".markdownlint-cli2.yaml" \
-        --exclude ".pre-commit-config.yaml" \
-        --exclude ".python-version" \
-        --exclude ".talismanrc" \
-        --exclude ".yamllint.yaml" \
-        --exclude "requirements*.txt" \
-        --exclude "pyproject.toml" \
-        --exclude "uv.lock" \
-        --exclude ".gemini" \
+        --include ".config/***" \
+        --include ".jq/***" \
+        --include ".profile.d/***" \
+        --include ".volterra/***" \
+        --include "bin/***" \
+        --include ".*[._]memes" \
+        --include ".aliases" \
+        --include ".Brewfile" \
+        --include ".git-commit-template" \
+        --include ".gitconfig" \
+        --include ".screenrc" \
+        --exclude "*" \
+        --exclude ".*" \
         "${SOURCE_DIR}/" "${TARGET_DIR}/" || \
     error "Failed to copy/update files in ${TARGET_DIR}: exit code: $?"
 
@@ -70,10 +62,10 @@ fi
 PROFILE
     if [ "$(uname)" = "Darwin" ] && ! grep -q .bashrc "${TARGET_DIR}/.profile" 2>/dev/null; then
         info "Sourcing .bashrc in OSX .profile"
-        cat <<'PROFILEOSX' >>"${TARGET_DIR}/.profile" || error "Failed to update ${TARGET_DIR}/.profile: exit code: $?"
+        cat <<'PROFILE_OSX' >>"${TARGET_DIR}/.profile" || error "Failed to update ${TARGET_DIR}/.profile: exit code: $?"
 # Source .bashrc when shell is bash - needed on OSX
 [ -n "${BASH_VERSION}" ] && [ -f "${HOME}/.bashrc" ] && . "${HOME}/.bashrc"
-PROFILEOSX
+PROFILE_OSX
     fi
 fi
 

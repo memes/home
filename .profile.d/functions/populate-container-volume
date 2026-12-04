@@ -1,28 +1,25 @@
 # -*- mode: sh -*-
 # shellcheck shell=bash
 #
-# Utility to (re-)create OCI volumes with content of specified directory
+# Utility to destructively (re-)create OCI volumes with content of specified directory
 # $1 = name of volume
 # $2 = directory to copy
-# $3 = connection name; use to override default connection
 populate-container-volume()
 {
-    if [ -z "$1" ]; then
-        echo "$0: need a volume name" >&2
-        return 1
+    local _volume="$1"
+    shift
+    local _source="$1"
+    shift
+    [ -z "${_volume}" ] && echo "$0: ERROR: Need a volume name" >&2 && return 1
+    [ -z "${_source}" ] && echo "$0: ERROR: Need a source path to copy" >&2 && return 1
+    [ ! -d "${_source}" ] && echo "$0: ERROR: The source path must be a directory" && return 1
+    if [ -n "$(docker volume ls --quiet --filter "name=${_volume}")" ]; then
+        ! docker volume rm "${_volume}" >/dev/null && echo "$0: ERROR: Failed to delete ${_volume}" && return 1
     fi
-    if [ -z "$2" ]; then
-        echo "$0: need a path to copy" >&2
-        return 1
-    fi
-    if [ ! -d "$2" ]; then
-        echo "$0: the path must be a directory" >&2
-        return 1
-    fi
-    podman ${3:+--connection=$3} volume exists $1 && \
-        podman ${3:+--connection=$3} volume rm $1
-    podman ${3:+--connection=$3} volume create $1
-    local _container="$(podman ${3:+--connection=$3} create --mount type=volume,src=$1,target=/mnt busybox)"
-    tar cf - -C $2 . | podman ${3:+--connection=$3} cp - ${_container}:/mnt/
-    podman ${3:+--connection=$3} rm ${_container}
+    ! docker volume create "${_volume}" && echo "$0: ERROR: Failed to create ${_volume}" && return 1
+    # shellcheck disable=SC2155
+    local _container="$(docker create --mount "type=volume,src=${_volume},target=/mnt" busybox)"
+    [ $? -ne 0 ] && echo "$0: ERROR: Failed to create temporary container" && return 1
+    tar cf - -C "${_source}" . | docker cp - "${_container}:/mnt/" || echo "$0: WARN: Failed to transfer content of ${_source}"
+    ! docker rm "${_container}" && echo "$0: ERROR: Failed to delete temporary container" && return 1
 }
