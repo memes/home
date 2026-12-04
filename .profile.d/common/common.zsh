@@ -9,7 +9,7 @@ export TZ="America/Los_Angeles"
 if [ -f /usr/local/etc/vscode-dev-containers/meta.env ] || [ -f /usr/local/etc/dev-containers/meta.env ]; then
     EDITOR="$(command -v code 2>/dev/null || command -v vi)"
 else
-    # Prefer emacs, but fallback on vi(m) if needed
+    # Fallback to vi(m)
     EDITOR="$(command -v qw 2>/dev/null || command -v emacsclient 2>/dev/null || command -v vi)"
 fi
 export EDITOR="${EDITOR}"
