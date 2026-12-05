@@ -7,15 +7,15 @@ local_lib_path()
     local lpath=""
     case "$(uname)" in
         Darwin)
-            lpath="~/Library"
+            lpath="${HOME}/Library"
             ;;
 
         Linux)
-            lpath="~/lib"
+            lpath="${HOME}/lib"
             ;;
 
         MINGW*)
-            lpath="~/Documents/lib"
+            lpath="${HOME}/Documents/lib"
             ;;
 
         *)
@@ -25,7 +25,7 @@ local_lib_path()
 
     command -v realpath >/dev/null 2>/dev/null
     local retval=$?
-    for p in $*; do
+    for p in "$@"; do
         if test ${retval} -eq 0 ; then
             eval "realpath -q ${lpath}/${p}"
         else

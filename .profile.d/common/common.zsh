@@ -10,7 +10,7 @@ if [ -f /usr/local/etc/vscode-dev-containers/meta.env ] || [ -f /usr/local/etc/d
     EDITOR="$(command -v code 2>/dev/null || command -v vi)"
 else
     # Fallback to vi(m)
-    EDITOR="$(command -v qw 2>/dev/null || command -v emacsclient 2>/dev/null || command -v vi)"
+    EDITOR="$(command -v vi)"
 fi
 export EDITOR="${EDITOR}"
 export VISUAL="${EDITOR}"

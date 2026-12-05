@@ -3,12 +3,14 @@
 #
 # Add to .profile
 # [ -f "${HOME}/.profile_memes" ] && . "${HOME}/.profile_memes"
+# shellcheck disable=SC1090,SC1091
 
 # Load the local lib path function used by other files
 [ -f "${HOME}/.profile.d/functions/local_lib_path" ] && \
     . "${HOME}/.profile.d/functions/local_lib_path"
 
 # Read common MEmes .profile.d files that set paths
+# shellcheck disable=SC2044
 for profile in $(find "${HOME}/.profile.d" -type f -name 'path.sh')
 do
     . "${profile}"

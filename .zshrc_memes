@@ -1,5 +1,6 @@
 # -*- mode: sh; eval: (sh-set-shell "zsh") -*-
 #
+# shellcheck disable=all
 typeset -U path
 
 # Add all first-level directories in ~/.profile.d/ to fpath
@@ -23,6 +24,7 @@ do
 done
 
 # Load zsh plugins
+# spell-checker: disable
 plugins=(
     romkatv/zsh-defer
     mafredri/zsh-async
@@ -36,6 +38,7 @@ plugins=(
     zsh-users/zsh-history-substring-search
 )
 plugin-load $plugins
+# spell-checker: enable
 
 # Load everything but the path/completion settings
 for profile_config in ${${profile_configs:#*/path.zsh}:#*/completion.zsh}

@@ -1,11 +1,11 @@
 .DELETE_ON_ERROR:
 
 SOURCES := $(wildcard *.p12)
-PEMS := $(SOURCES:.p12=.pem)
-KEYS := $(SOURCES:.p12=.key)
+PEM_FILES := $(SOURCES:.p12=.pem)
+KEY_FILES := $(SOURCES:.p12=.key)
 
 .DEFAULT:
-all: $(PEMS) $(KEYS)
+all: $(PEM_FILES) $(KEY_FILES)
 
 %.pem: %.p12
 	openssl pkcs12 -provider legacy -provider default -in $< -out $@ -nodes -nokeys

@@ -1,6 +1,7 @@
 #!/bin/sh
 #
 # Install common go packages to local library
+# spell-checker: disable
 set -e
 
 if ! go version | grep -E 'go version go1(\.[[:digit:]]+){1,2}' 2>/dev/null; then
