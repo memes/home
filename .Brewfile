@@ -1,4 +1,3 @@
-# spell-checker: disable
 brew "awscli"
 brew "eksctl"
 brew "fzf"
