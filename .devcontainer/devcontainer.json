@@ -18,7 +18,9 @@
                 "streetsidesoftware.code-spell-checker",
                 "esbenp.prettier-vscode",
                 "DavidAnson.vscode-markdownlint",
-                "mads-hartmann.bash-ide-vscode"
+                "mads-hartmann.bash-ide-vscode",
+                "FanaticPythoner.better-todo-tree",
+                "tamasfe.even-better-toml"
             ]
         }
     },
