@@ -1,0 +1,4 @@
+#-*- mode: sh -*-
+# shellcheck shell=bash
+#
+# Custom functions for direnv
