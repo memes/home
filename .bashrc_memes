@@ -3,14 +3,17 @@
 #
 # Add to system provided .bashrc
 # [ -f ~/.bashrc_memes ] && . ~/.bashrc_memes
+# shellcheck disable=SC1090,SC1091
 
 # Load all functions
-for function_definition in ${HOME}/.profile.d/functions/*; do . "${function_definition}"; done
+for function_definition in "${HOME}"/.profile.d/functions/*; do . "${function_definition}"; done
 
 # Load all sh files in ~/profile.d that are not path setting
 # (see .profile_memes for path...)
+# shellcheck disable=SC2044
 for profile_config in $(find "${HOME}/.profile.d" -type f -name '*.sh' ! -name 'path.sh')
 do
+    # shellcheck disable=SC1090
     . "${profile_config}"
 done
 

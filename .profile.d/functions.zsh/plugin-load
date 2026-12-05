@@ -2,6 +2,7 @@
 #
 # Utility function to clone and install zsh plugins without using a plugin manager;
 # Original code by mattmc3 https://github.com/mattmc3/zsh_unplugged
+# shellcheck disable=all
 
 function plugin-load {
     [[ -z "${ZSH_VERSION}" ]] && return
