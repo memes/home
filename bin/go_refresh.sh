@@ -1,6 +1,6 @@
 #!/bin/sh
 #
-# Install common go packages to local library
+# Install common go packages to local library path given as first argument, or to ~/go.
 # spell-checker: disable
 set -e
 
@@ -9,7 +9,7 @@ if ! go version | grep -E 'go version go1(\.[[:digit:]]+){1,2}' 2>/dev/null; the
     exit
 fi
 
-_GOPATH="${HOME}/go"
+_GOPATH="${1:-"${HOME}/go"}"
 mkdir -p "${_GOPATH}"
 
 ECHO="$(which echo)" || "echo"
