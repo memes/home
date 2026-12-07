@@ -39,8 +39,8 @@ rsync -avh \
 
 [ -d "${TARGET_DIR}/.gnupg" ] && chmod 0700 "${TARGET_DIR}/.gnupg"
 
-command -v gemini 2>/dev/null >/dev/null && sh ~/bin/gemini-cli-extensions.sh
-command -v agy 2>/dev/null >/dev/null && sh ~/bin/antigravity-cli-setup.sh "${SOURCE_DIR}" "${TARGET_DIR}"
+command -v gemini 2>/dev/null >/dev/null && sh "${TARGET_DIR}/bin/gemini-cli-extensions.sh"
+command -v agy 2>/dev/null >/dev/null && sh "${TARGET_DIR}/bin/antigravity-cli-setup.sh" "${SOURCE_DIR}" "${TARGET_DIR}"
 
 if ! grep -q .zshrc_memes "${TARGET_DIR}/.zshrc" 2>/dev/null; then
         info "Updating ${TARGET_DIR}/.zshrc"
@@ -93,7 +93,7 @@ if [ -f /usr/local/etc/vscode-dev-containers/meta.env ] || [ -f /usr/local/etc/d
 else
     # Is go binary installed?
     if command -v go >/dev/null 2>/dev/null && go version | grep -Eq 'go version go1(\.[[:digit:]]+){1,2}' 2>/dev/null; then
-        sh ~/bin/go_refresh.sh
+        sh "${TARGET_DIR}/bin/go_refresh.sh" "${TARGET_DIR}/go"
     fi
     info "Installing default git credential.helper"
     case "$(uname)" in
