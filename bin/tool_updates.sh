@@ -12,7 +12,7 @@ if command -v apt 2>/dev/null >/dev/null; then
 fi
 # Don't try to update GCP SDK on Debian
 command -v apt-get 2>/dev/null >/dev/null || \
-    gcloud components update --yes
+    gcloud components update --quiet
 ~/bin/go_refresh.sh
 
 # Refresh kpt completion
